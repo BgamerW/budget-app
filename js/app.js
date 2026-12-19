@@ -40,7 +40,7 @@
     document.getElementById("sidebarName").textContent = user?.name || "Invité";
     document.getElementById("sidebarEmail").textContent = user?.email || "Compte local";
     document.getElementById("sidebarAvatar").textContent = (user?.name || "IN").split(/\s+/).map(x => x[0]).join("").slice(0,2).toUpperCase();
-    document.getElementById("alertBadge").textContent = Alerts.get(state).length;
+    document.getElementById("alertBadge").textContent = Alerts.get(state).length;     const notificationAlerts = Alerts.get(state);     document.getElementById("notificationDot").hidden = notificationAlerts.length === 0;     const notificationLabel = notificationAlerts.length       ? `Notifications, ${notificationAlerts.length} alerte${notificationAlerts.length === 1 ? "" : "s"} de prix`       : "Notifications";     document.getElementById("notificationButton").setAttribute("aria-label", notificationLabel);
     const alerts = Alerts.get(state);
     if (alerts.length && "Notification" in window && Notification.permission === "granted") {
       const key = "budget_alert_notification_" + alerts.map(alert => alert.id).join("-");
@@ -335,7 +335,7 @@
   }
 
   window.addEventListener("budget:navigate", event => routeTo(event.detail.route, event.detail.params));
-  document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", () => Navigation.go(el.dataset.route)));
+  document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", () => Navigation.go(el.dataset.route))); document.getElementById("notificationButton").addEventListener("click", () => Navigation.go("alerts"));
   document.getElementById("modalClose").onclick = closeModal;
   document.getElementById("modalBody").onclick = event => {
     if (event.target.closest("#cancelModal")) closeModal();
