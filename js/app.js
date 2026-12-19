@@ -2,42 +2,9 @@
   "use strict";
   const view = document.getElementById("view");
   const stateKey = "budget_app_state_v1";
-  const demo = {
-    projects: [
-      {
-        id:"demo-manga", name:"Collection One Piece", description:"Volumes collectors et éditions limitées.",
-        cover:"", archived:false, shipping:8.95, discount:12, extraFees:0, createdAt:"2025-10-03T10:00:00.000Z",
-        products:[
-          Products.create({name:"One Piece Tome 109", price:6.95, quantity:2, category:"Manga", favorite:true, targetPrice:6.5, history:[{price:7.5,date:"2025-08-01"},{price:7.2,date:"2025-09-01"},{price:6.95,date:"2025-10-01"}], offers:[{seller:"Fnac",price:6.95,shipping:3.99,url:"",checked:"2026-12-18"},{seller:"MangaWeb",price:6.7,shipping:2.5,url:"",checked:"2026-12-18"}]}),
-          Products.create({name:"One Piece Tome 110", price:7.4, quantity:1, category:"Manga", favorite:false, history:[{price:7.8,date:"2025-09-01"},{price:7.4,date:"2025-10-01"}]}),
-          Products.create({name:"Blu-ray Arc Wano", price:29.99, quantity:1, category:"Vidéo", favorite:true})
-        ]
-      },
-      {
-        id:"demo-gifts", name:"Cadeaux anniversaire", description:"Idées cadeaux pour la famille.",
-        cover:"", archived:false, shipping:5.9, discount:0, extraFees:0, createdAt:"2026-11-12T10:00:00.000Z",
-        products:[Products.create({name:"Casque audio",price:79.9,quantity:1,category:"High-tech",favorite:true,targetPrice:70}),Products.create({name:"Coffret gourmand",price:34.5,quantity:2,category:"Gastronomie",favorite:false})]
-      },
-      {
-        id:"demo-pc", name:"Upgrade ordinateur", description:"Composants pour une nouvelle configuration.",
-        cover:"", archived:false, shipping:14.99, discount:25, extraFees:4.5, createdAt:"2026-12-01T10:00:00.000Z",
-        products:[Products.create({name:"Carte graphique",price:479,quantity:1,category:"Composants",favorite:true}),Products.create({name:"SSD 2 To",price:129.99,quantity:1,category:"Stockage",favorite:false}),Products.create({name:"Ventilateur 120 mm",price:18.9,quantity:3,category:"Refroidissement",favorite:false})]
-      }
-    ]
-  };
+  const exampleProjectIds = new Set(["demo-manga", "demo-gifts", "demo-pc"]);
 
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(stateKey));
-      if (saved?.projects) {
-        saved.revision = Number(saved.revision || 0);
-        saved.updatedAt = saved.updatedAt || new Date().toISOString();
-        return saved;
-      }
-    } catch (_) {}
-    localStorage.setItem(stateKey, JSON.stringify(demo));
-    return JSON.parse(JSON.stringify(demo));
-  }
+  function loadState() {     try {       const saved = JSON.parse(localStorage.getItem(stateKey));       if (saved?.projects) {         const projects = saved.projects.filter(project => !exampleProjectIds.has(project.id));         if (projects.length !== saved.projects.length) {           saved.projects = projects;           localStorage.setItem(stateKey, JSON.stringify(saved));         }         saved.revision = Number(saved.revision || 0);         saved.updatedAt = saved.updatedAt || new Date().toISOString();         return saved;       }     } catch (_) {}     const emptyState = { projects: [] };     localStorage.setItem(stateKey, JSON.stringify(emptyState));     return emptyState;   }
   let state = loadState();
   let deferredInstallPrompt = null;
   window.addEventListener("beforeinstallprompt", event => {
@@ -199,7 +166,7 @@
       : `<div class="status-card"><span class="status-dot"></span><div class="status-copy"><strong>Mode local</strong><small>Aucun projet cloud configuré</small></div></div>`;
     view.innerHTML = pageHeader("Compte", "Profil, sauvegarde et données") +
       `<div class="layout-2">
-        <section class="card section-card"><div class="section-head"><h2>Compte utilisateur</h2></div>${user ? `<p>Connecté en tant que <strong>${esc(user.email)}</strong></p><button class="btn danger" id="logoutButton">Se déconnecter</button>` : `<form id="authForm" class="form-grid"><input type="hidden" name="mode" value="signup"><div class="form-field"><label>Nom</label><input class="form-control" name="name" value="Tom" required></div><div class="form-field"><label>E-mail</label><input class="form-control" type="email" name="email" placeholder="vous@example.com" required></div><div class="form-field full"><label>Mot de passe</label><input class="form-control" type="password" name="password" minlength="6" value="" placeholder="Minimum 6 caractères"></div><div class="form-field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px"><button class="btn primary" type="submit" name="mode" value="signup">Créer un compte</button><button class="btn" type="submit" name="mode" value="signin">Se connecter</button><button class="btn" type="submit" name="mode" value="reset">Réinitialiser le mot de passe</button></div></form>`}</section>
+        <section class="card section-card"><div class="section-head"><h2>Compte utilisateur</h2></div>${user ? `<p>Connecté en tant que <strong>${esc(user.email)}</strong></p><button class="btn danger" id="logoutButton">Se déconnecter</button>` : `<form id="authForm" class="form-grid"><input type="hidden" name="mode" value="signup"><div class="form-field"><label>Nom</label><input class="form-control" name="name"  required></div><div class="form-field"><label>E-mail</label><input class="form-control" type="email" name="email" placeholder="vous@example.com" required></div><div class="form-field full"><label>Mot de passe</label><input class="form-control" type="password" name="password" minlength="6" value="" placeholder="Minimum 6 caractères"></div><div class="form-field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px"><button class="btn primary" type="submit" name="mode" value="signup">Créer un compte</button><button class="btn" type="submit" name="mode" value="signin">Se connecter</button><button class="btn" type="submit" name="mode" value="reset">Réinitialiser le mot de passe</button></div></form>`}</section>
         <section class="card section-card"><div class="section-head"><h2>Données et appareil</h2></div><div style="display:grid;gap:9px"><button class="btn" id="exportButtonAccount">Exporter les données JSON</button><button class="btn" id="exportCsvButton">Exporter les produits CSV</button><button class="btn" id="importButtonAccount">Importer une sauvegarde</button><button class="btn" id="notificationsButton" ${!("Notification" in window) ? "disabled" : ""}>Activer les alertes navigateur</button><button class="btn" id="installAppButton" ${deferredInstallPrompt ? "" : "disabled"}>Installer l'application</button><button class="btn" id="syncLogButton" ${BudgetSupabase.configured ? "" : "disabled"}>Historique de synchronisation</button><button class="btn" id="resetLocalButton">Réinitialiser les données locales</button><button class="btn danger" id="deleteCloudButton" ${BudgetSupabase.configured ? "" : "disabled"}>Supprimer les données cloud</button><input type="file" id="importFile" accept="application/json" hidden></div></section>
       </div>
       <section class="card section-card" style="margin-top:18px"><div class="section-head"><h2>Configuration Supabase</h2></div>${supabaseStatus}<form id="supabaseForm" class="form-grid"><div class="form-field"><label>URL du projet</label><input class="form-control" name="url" value="${esc(BudgetSupabase.config?.url || "")}" placeholder="https://xxxxx.supabase.co" required></div><div class="form-field"><label>Clé anonyme</label><input class="form-control" name="key" type="password" value="${esc(BudgetSupabase.config?.anonKey || "")}" placeholder="Clé publique (anon)" required></div><div class="form-field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px"><button class="btn primary" type="submit">Activer Supabase</button><button class="btn" type="button" id="testSupabaseButton" ${BudgetSupabase.configured ? "" : "disabled"}>Tester la connexion</button><button class="btn" type="button" id="copyRedirectButton">Copier l’URL de retour</button><button class="btn danger" type="button" id="resetSupabaseButton" ${BudgetSupabase.configured ? "" : "disabled"}>Désactiver</button></div></form><p class="offer-meta">Dans Supabase : exécutez d’abord <strong>supabase.sql</strong>, puis ajoutez l’URL GitHub Pages copiée ci-dessus dans Authentication → URL Configuration → Redirect URLs.</p></section>`;
