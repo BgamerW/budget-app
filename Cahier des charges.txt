@@ -1,0 +1,277 @@
+# BUDGET APP
+## Cahier des charges officiel — V1
+
+**Type :** Application web de gestion de projets d'achat  
+**Technologies :** HTML, CSS, JavaScript  
+**Hébergement :** GitHub Pages  
+**Backend :** Supabase  
+**Architecture :** SPA (une seule page HTML avec navigation dynamique)
+
+---
+
+## 1. Présentation du projet
+
+Budget App est une application permettant de créer et gérer des listes de produits à acheter, comparer leurs prix et calculer le coût total de différents projets.
+
+Exemples d'utilisation :
+- Préparer une collection de mangas.
+- Organiser une liste de cadeaux.
+- Prévoir des achats informatiques.
+- Comparer plusieurs offres pour un même produit.
+
+L'application ne gère ni compte bancaire, ni revenus, ni budget personnel disponible.
+
+## 2. Identité visuelle
+
+- Nom : Budget App.
+- Style : moderne et minimaliste.
+- Couleur principale : bleu.
+- Thèmes : clair et sombre.
+- Langue : français.
+- Interface responsive pour PC et téléphone.
+- Navigation sous forme de dashboard.
+
+## 3. Gestion des projets
+
+Chaque utilisateur peut créer un nombre illimité de projets.
+
+Un projet contient :
+- Un nom.
+- Une description facultative.
+- Une image de couverture.
+- Une liste de produits.
+- Un calcul automatique du coût total.
+
+Fonctions :
+- Créer un projet.
+- Modifier un projet.
+- Supprimer un projet avec confirmation.
+- Archiver et consulter les anciens projets.
+
+## 4. Gestion des produits
+
+Chaque produit contient :
+- Nom.
+- Image (importation ou URL).
+- Prix unitaire.
+- Quantité.
+- Catégorie facultative.
+- Lien vers le produit facultatif.
+
+Fonctions :
+- Ajouter manuellement un produit.
+- Ajouter un produit depuis une recherche.
+- Modifier et supprimer un produit.
+- Ajouter aux favoris.
+- Consulter les différentes offres disponibles.
+
+## 5. Calculateur de prix
+
+Chaque projet possède un calculateur indépendant.
+
+Éléments calculés :
+- Sous-total des produits.
+- Quantités.
+- Frais de livraison.
+- Réductions.
+- Frais supplémentaires personnalisés.
+- Total final.
+
+Les frais de livraison sont définis individuellement pour chaque offre de vendeur.
+
+Tous les calculs sont actualisés automatiquement.
+
+## 6. Comparateur de prix
+
+Un produit peut posséder plusieurs offres provenant de vendeurs différents.
+
+Chaque offre contient :
+- Nom du vendeur.
+- Prix.
+- Frais de livraison.
+- Lien vers l'offre.
+- Date de dernière vérification.
+
+Fonctions :
+- Comparer plusieurs vendeurs.
+- Comparer les prix actuels et anciens.
+- Identifier l'offre la moins chère.
+- Afficher un historique graphique des prix.
+
+## 7. Recherche Internet
+
+Deux possibilités :
+- Rechercher des produits.
+- Rechercher des offres et comparer leurs prix.
+
+Les résultats doivent afficher leur provenance et leur date de consultation.
+
+La recherche automatique utilisera des API ou services externes compatibles.
+
+## 8. Fonctionnalités supplémentaires
+
+**Favoris**
+- Ajouter et retirer des produits favoris.
+- Consulter une liste centralisée.
+
+**Historique**
+- Conserver les anciens prix.
+- Afficher les évolutions sous forme graphique.
+
+**Archives**
+- Archiver les anciens projets.
+- Restaurer un projet archivé.
+
+**Alertes**
+- Définir un prix cible pour un produit.
+- Signaler une baisse de prix.
+- Afficher les alertes dans l'application.
+
+## 9. Classement
+
+Possibilités de tri :
+- Prix croissant ou décroissant.
+- Ordre alphabétique.
+- Date d'ajout.
+- Ordre personnalisé.
+
+## 10. Comptes utilisateurs
+
+Authentification par e-mail et mot de passe.
+
+Fonctions :
+- Inscription.
+- Connexion.
+- Déconnexion.
+- Récupération du mot de passe.
+
+Chaque utilisateur possède ses propres projets et données.
+
+Aucun projet n'est public.
+
+## 11. Sauvegarde et stockage
+
+Utilisation de Supabase pour :
+- Les comptes utilisateurs.
+- Les projets.
+- Les produits.
+- Les offres.
+- L'historique.
+- Les favoris.
+- Les alertes.
+
+Stockage des images dans Supabase Storage.
+
+Fonctions supplémentaires :
+- Synchronisation cloud automatique.
+- Export des données.
+- Import des sauvegardes.
+
+Sécurité : règles RLS pour isoler les données de chaque utilisateur.
+
+## 12. Architecture technique
+
+**Frontend**
+- HTML : structure de l'application.
+- CSS : design et responsive.
+- JavaScript : calculs, navigation et interactions.
+
+**Backend**
+- Supabase Auth : authentification.
+- Supabase Database : données.
+- Supabase Storage : images.
+
+**Hébergement**
+- GitHub Pages.
+
+Une seule page HTML principale sera utilisée. Les différentes sections seront affichées dynamiquement grâce à JavaScript.
+
+## 13. Organisation des fichiers
+
+```text
+Budget-App/
+│
+├── index.html
+│
+├── css/
+│   ├── global.css
+│   ├── components.css
+│   └── responsive.css
+│
+├── js/
+│   ├── app.js
+│   ├── auth.js
+│   ├── supabase.js
+│   ├── navigation.js
+│   ├── projects.js
+│   ├── products.js
+│   ├── calculator.js
+│   ├── search.js
+│   └── alerts.js
+│
+└── assets/
+    ├── images/
+    └── icons/
+```
+
+## 14. Sécurité et contraintes
+
+- Aucun identifiant bancaire.
+- Aucun mot de passe stocké en clair.
+- Projets privés.
+- Confirmation avant suppression.
+- Gestion des erreurs de synchronisation.
+- Protection des données avec RLS.
+- Aucune clé secrète d'administration dans le frontend.
+
+Les fonctions dépendant d'API externes pourront nécessiter un service backend complémentaire.
+
+## 15. Étapes de développement
+
+**Phase 1 — Interface**
+- Dashboard.
+- Navigation.
+- Thèmes clair et sombre.
+- Design responsive.
+
+**Phase 2 — Gestion des achats**
+- Projets.
+- Produits.
+- Images.
+- Calculateur.
+- Frais et réductions.
+
+**Phase 3 — Cloud**
+- Comptes.
+- Connexion Supabase.
+- Sauvegarde et synchronisation.
+- Sécurité.
+
+**Phase 4 — Fonctions avancées**
+- Favoris.
+- Comparateur.
+- Historique.
+- Recherche Internet.
+- Alertes.
+
+**Phase 5 — Publication**
+- Tests.
+- Corrections.
+- Vérification de sécurité.
+- Déploiement GitHub Pages.
+
+## 16. Critères de réussite
+
+La V1 devra permettre :
+- De créer un compte.
+- De gérer plusieurs projets.
+- D'ajouter des produits avec images.
+- De calculer précisément les coûts.
+- De comparer plusieurs offres.
+- De retrouver ses données après reconnexion.
+- De consulter ses favoris et son historique.
+- D'utiliser l'application sur PC et téléphone.
+
+---
+
+**Objectif final :** créer une application de gestion d'achats moderne, fiable, agréable à utiliser et évolutive, hébergée sur GitHub Pages avec une sauvegarde cloud sécurisée.

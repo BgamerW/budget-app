@@ -1,0 +1,19 @@
+{
+  "name": "Budget App",
+  "short_name": "Budget",
+  "description": "Gestion de projets d'achat, comparateur de prix et alertes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#2f6fed",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
